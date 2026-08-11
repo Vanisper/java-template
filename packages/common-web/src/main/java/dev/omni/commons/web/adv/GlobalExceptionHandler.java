@@ -35,7 +35,7 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public R<Void> handleBaseException(BaseException e) {
         log.error("未知异常: code={}, message={}", e.getCode(), e.getMessage(), e);
-        return R.fail(e.getCode(), "服务器内部错误");
+        return R.fail(e.getCode(), e.getMessage());
     }
 
     @ExceptionHandler(Exception.class)
