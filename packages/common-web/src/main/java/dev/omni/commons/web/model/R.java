@@ -1,6 +1,6 @@
 package dev.omni.commons.web.model;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
+import tools.jackson.annotation.JsonInclude;
 import lombok.Data;
 
 /**
