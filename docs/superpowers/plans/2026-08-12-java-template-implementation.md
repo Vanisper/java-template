@@ -19,7 +19,6 @@
 - Gradle Wrapper 锁定版本 8.12
 
 ---
-````
 
 ### Task 1: 根 Gradle 基础设施
 
@@ -1401,7 +1400,7 @@ Expected: 所有模块编译通过，测试通过。
 git add -A
 git commit -m "chore: 添加工程规范文件 (.editorconfig/.gitignore/README)"
 ```
-````
+
 
 ---
 
