@@ -27,13 +27,8 @@ public abstract class BaseService<E extends BaseEntity> {
     @Autowired
     protected JpaRepository<E, Long> repository;
 
-    /**
-     * 获取 JpaSpecificationExecutor（用于动态查询）
-     */
-    @SuppressWarnings("unchecked")
-    protected JpaSpecificationExecutor<E> specExecutor() {
-        return (JpaSpecificationExecutor<E>) repository;
-    }
+    @Autowired(required = false)
+    protected JpaSpecificationExecutor<E> specExecutor;
 
     // ===== 框架方法（final，不可重写）=====
 
@@ -81,7 +76,10 @@ public abstract class BaseService<E extends BaseEntity> {
     }
 
     public final List<E> list(Specification<E> spec) {
-        List<E> list = specExecutor().findAll(spec);
+        if (specExecutor == null) {
+            throw BizException.of(500, "JpaSpecificationExecutor 不可用，请检查 Repository 是否继承 JpaSpecificationExecutor");
+        }
+        List<E> list = specExecutor.findAll(spec);
         return afterList(list);
     }
 
@@ -97,7 +95,10 @@ public abstract class BaseService<E extends BaseEntity> {
         );
         Page<E> page;
         if (spec != null) {
-            page = specExecutor().findAll(spec, pageRequest);
+            if (specExecutor == null) {
+                throw BizException.of(500, "JpaSpecificationExecutor 不可用，请检查 Repository 是否继承 JpaSpecificationExecutor");
+            }
+            page = specExecutor.findAll(spec, pageRequest);
         } else {
             page = repository.findAll(pageRequest);
         }

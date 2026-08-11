@@ -1,14 +1,16 @@
 package dev.omni.commons.crud;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 
 /**
  * 实体基类，提供 ID、创建时间、更新时间
  */
-@Data
+@Getter
+@Setter
 @MappedSuperclass
 public abstract class BaseEntity {
 
@@ -30,6 +32,18 @@ public abstract class BaseEntity {
     @PreUpdate
     public void preUpdate() {
         this.updateTime = LocalDateTime.now();
+    }
+
+    @Override
+    public final boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof BaseEntity that)) return false;
+        return id != null && id.equals(that.id);
+    }
+
+    @Override
+    public final int hashCode() {
+        return getClass().hashCode();
     }
 
     /** 新增校验组 */
