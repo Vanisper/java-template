@@ -1,0 +1,15 @@
+[versions]
+java = "21"
+spring-boot = "4.1.0"
+lombok = "1.18.36"
+jetbrains-annotations = "23.0.0"
+
+[libraries]
+lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" }
+jetbrains-annotations = { module = "org.jetbrains:annotations", version.ref = "jetbrains-annotations" }
+spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
+
+[plugins]
+spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
+spring-dependency-management = { id = "io.spring.dependency-management", version = "1.1.7" }
+lombok-plugin = { id = "io.freefair.lombok", version = "8.11" }
