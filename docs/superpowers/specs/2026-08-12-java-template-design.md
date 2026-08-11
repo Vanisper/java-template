@@ -4,15 +4,15 @@
 
 一个基于 Gradle (Kotlin DSL) + Java 21 的 Monorepo 模板项目，同时支撑：
 - **基础库**：纯净、可独立签出的通用库（独立命名空间 `dev.omni.commons`）
-- **后端服务**：Spring Boot 3.4.x 业务服务（命名空间跟随业务项目）
+- **后端服务**：Spring Boot 4.1.x 业务服务（命名空间跟随业务项目）
 
 ## 技术栈
 
 | 维度 | 选择 | 理由 |
 |------|------|------|
 | 构建工具 | Gradle (Kotlin DSL) | 现代、简洁、多模块性能好 |
-| Java 版本 | 21 LTS | 2026年生态已成熟，Spring Boot 3.x 全面支持 |
-| Spring Boot | 3.4.x | 最新稳定线，Virtual Threads 一等公民 |
+| Java 版本 | 21 LTS | 2026年生态已成熟，Spring Boot 4.x 全面支持 |
+| Spring Boot | 4.1.x | 最新稳定版（2026年6月），Spring Framework 7.0.x，Jakarta EE 11 |
 | 版本管理 | Gradle Version Catalog | 官方推荐，集中管理共享依赖版本 |
 | 构建约定 | buildSrc 约定插件 | 子模块 build.gradle.kts 极简 |
 | 包结构 | packages/ + apps/ | 基础库与服务物理隔离 |
@@ -59,7 +59,7 @@ java-template/
 ```toml
 [versions]
 java = "21"
-spring-boot = "3.4.4"
+spring-boot = "4.1.0"
 lombok = "1.18.36"
 
 [libraries]

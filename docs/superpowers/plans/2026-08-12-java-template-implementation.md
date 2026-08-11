@@ -2,11 +2,11 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** 搭建一个基于 Gradle (Kotlin DSL) + Java 21 + Spring Boot 3.4.x 的 Monorepo 模板项目，包含基础库层（packages/）和业务服务层（apps/）。
+**Goal:** 搭建一个基于 Gradle (Kotlin DSL) + Java 21 + Spring Boot 4.1.x 的 Monorepo 模板项目，包含基础库层（packages/）和业务服务层（apps/）。
 
 **Architecture:** 采用 buildSrc 约定插件 + Version Catalog 统一管理版本，packages/ 提供 common-core (纯工具)、common-web (Web 通用)、common-crud (CRUD 抽象) 三个基础库，apps/_template 为新服务模板。
 
-**Tech Stack:** Gradle 8.x (Kotlin DSL), Java 21, Spring Boot 3.4.4, Lombok, JUnit 5
+**Tech Stack:** Gradle 8.x (Kotlin DSL), Java 21, Spring Boot 4.1.0, Lombok, JUnit 5
 
 ## Global Constraints
 
@@ -14,7 +14,7 @@
 - 基础库 groupId = `dev.omni.commons`，业务服务 groupId 继承根项目
 - 基础库不依赖 apps/ 下任何模块
 - Lombok 使用 `io.freefair.lombok` 插件而非 annotationProcessor
-- Spring Boot 版本 3.4.4 通过 `io.spring.dependency-management` 插件管理
+- Spring Boot 版本 4.1.0 通过 `io.spring.dependency-management` 插件管理
 - 编码 UTF-8，缩进 4 空格，换行 LF
 - Gradle Wrapper 锁定版本 8.12
 
@@ -96,7 +96,7 @@ include(
 ```kotlin
 plugins {
     id("io.freefair.lombok") version "8.11" apply false
-    id("org.springframework.boot") version "3.4.4" apply false
+    id("org.springframework.boot") version "4.1.0" apply false
     id("io.spring.dependency-management") version "1.1.7" apply false
 }
 
@@ -143,7 +143,7 @@ git commit -m "build: 初始化 Gradle 根基础设施"
 ```toml
 [versions]
 java = "21"
-spring-boot = "3.4.4"
+spring-boot = "4.1.0"
 lombok = "1.18.36"
 jetbrains-annotations = "23.0.0"
 
@@ -1347,7 +1347,7 @@ application-local.yml
 ```markdown
 # Java Template
 
-基于 Gradle (Kotlin DSL) + Java 21 + Spring Boot 3.4.x 的 Monorepo 项目模板。
+基于 Gradle (Kotlin DSL) + Java 21 + Spring Boot 4.1.x 的 Monorepo 项目模板。
 
 ## 项目结构
 
@@ -1382,7 +1382,7 @@ cp -r apps/_template apps/your-service
 
 - Java 21
 - Gradle 8.x (Kotlin DSL)
-- Spring Boot 3.4.x
+- Spring Boot 4.1.x
 - JPA / Hibernate（可选切换 MyBatis-Plus）
 - Lombok
 ```
