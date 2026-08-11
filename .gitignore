@@ -6,12 +6,7 @@ build/
 # IDE
 .idea/
 *.iml
-*.iws
-*.ipr
 .vscode/
-.project
-.classpath
-.settings/
 
 # OS
 .DS_Store
@@ -19,9 +14,12 @@ Thumbs.db
 
 # Java
 *.class
-*.log
-*.tmp
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
 
-# Build output
-out/
-bin/
+# 敏感本地文件
+*.local
+*.secret
+
+# Spring Boot
+application-local.yml
