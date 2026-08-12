@@ -3,7 +3,8 @@ package dev.omni.commons.security.jwt;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
- * JWT 配置属性，前缀 jwt
+ * <h1>JWT 配置属性</h1>
+ * 前缀 {@code jwt}，包含密钥、过期时间和白名单路径
  */
 @ConfigurationProperties(prefix = "jwt")
 public class JwtProperties {

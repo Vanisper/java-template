@@ -1,7 +1,8 @@
 package dev.omni.commons.security.exception;
 
 /**
- * 未认证异常，通常对应 HTTP 401
+ * <h1>未认证异常</h1>
+ * 通常对应 HTTP 401
  */
 public class UnauthorizedException extends RuntimeException {
 

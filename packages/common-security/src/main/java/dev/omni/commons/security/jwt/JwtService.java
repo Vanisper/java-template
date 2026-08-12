@@ -15,7 +15,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 /**
- * JWT 令牌管理服务
+ * <h1>JWT 令牌服务</h1>
+ * 提供令牌创建、解析和校验
  */
 public class JwtService {
 

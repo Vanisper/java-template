@@ -13,7 +13,8 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 /**
- * 安全异常处理器，捕获认证和授权异常并返回统一响应格式
+ * <h1>安全异常处理器</h1>
+ * 捕获认证和授权异常并返回统一响应格式
  */
 @RestControllerAdvice
 @Order(Ordered.HIGHEST_PRECEDENCE)

@@ -3,7 +3,8 @@ package dev.omni.commons.security.core;
 import java.util.Collection;
 
 /**
- * 基于 ThreadLocal 的安全上下文，在过滤器链中设置，请求结束后清理
+ * <h1>安全上下文</h1>
+ * 基于 ThreadLocal，在过滤器链中设置，请求结束后清理
  */
 public final class SecurityContext {
 

@@ -3,7 +3,8 @@ package dev.omni.commons.security.core;
 import java.util.Collection;
 
 /**
- * 安全用户接口，业务模块实现此接口以提供用户信息
+ * <h1>安全用户接口</h1>
+ * 业务模块实现此接口以提供用户信息
  */
 public interface SecurityUser {
 
