@@ -9,9 +9,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 /**
- * 全局异常处理器
+ * <h1>全局异常处理器</h1>
+ * 按异常类型优先级处理：业务 → 系统 → 资源 → 未知
  */
 @Slf4j
 @RestControllerAdvice
@@ -36,6 +38,13 @@ public class GlobalExceptionHandler {
     public R<Void> handleBaseException(BaseException e) {
         log.error("未知异常: code={}, message={}", e.getCode(), e.getMessage(), e);
         return R.fail(e.getCode(), e.getMessage());
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public R<Void> handleNoResourceFound(NoResourceFoundException e) {
+        log.debug("资源未找到: {}", e.getMessage());
+        return R.fail(404, "资源不存在");
     }
 
     @ExceptionHandler(Exception.class)
