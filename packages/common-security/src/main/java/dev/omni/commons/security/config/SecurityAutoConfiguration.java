@@ -15,8 +15,8 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 /**
- * 安全自动配置。
- * 配置 JWT 认证过滤器、SecurityFilterChain，并开启方法级安全注解。
+ * 安全自动配置
+ * 配置 JWT 认证过滤器、SecurityFilterChain，并开启方法级安全注解
  */
 @AutoConfiguration
 @EnableWebSecurity

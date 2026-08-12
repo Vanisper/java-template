@@ -3,7 +3,7 @@ package dev.omni.commons.security.jwt;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
- * JWT 配置属性，前缀 jwt。
+ * JWT 配置属性，前缀 jwt
  */
 @ConfigurationProperties(prefix = "jwt")
 public class JwtProperties {

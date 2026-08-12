@@ -22,7 +22,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
- * JWT 认证过滤器，从 Authorization header 提取 Bearer token 并验证。
+ * JWT 认证过滤器，从 Authorization header 提取 Bearer token 并验证
  */
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
