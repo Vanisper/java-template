@@ -72,6 +72,8 @@ public interface SecurityUser {
 // 配置中可设置白名单路径（如 /login, /public/**）
 ```
 
+> FilterChain / 路径放行已收回应用，见 `2026-08-13-architecture-reset.md` §4。
+
 ### SecurityAutoConfiguration
 ```java
 // @AutoConfiguration
