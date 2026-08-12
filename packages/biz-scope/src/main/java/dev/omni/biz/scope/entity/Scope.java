@@ -1,5 +1,6 @@
-package dev.omni.commons.scope.entity;
+package dev.omni.biz.scope.entity;
 
+import dev.omni.commons.core.tree.ITree;
 import dev.omni.commons.crud.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -18,7 +19,7 @@ import java.util.List;
 @Setter
 @Entity
 @Table(name = "scope")
-public class Scope extends BaseEntity {
+public class Scope extends BaseEntity implements ITree<Scope> {
 
     /** 父节点 ID，根节点为 null */
     @Column(name = "parent_id")

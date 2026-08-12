@@ -1,6 +1,6 @@
-package dev.omni.commons.scope.repository;
+package dev.omni.biz.scope.repository;
 
-import dev.omni.commons.scope.entity.ScopeType;
+import dev.omni.biz.scope.entity.ScopeType;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

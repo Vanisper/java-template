@@ -1,4 +1,4 @@
-package dev.omni.commons.scope.entity;
+package dev.omni.biz.scope.entity;
 
 import dev.omni.commons.crud.BaseEntity;
 import jakarta.persistence.Column;

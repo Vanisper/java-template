@@ -1,5 +1,5 @@
 plugins {
-    id("library-conventions")
+    id("biz-conventions")
     id("io.spring.dependency-management")
 }
 
