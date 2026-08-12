@@ -21,7 +21,7 @@ public class CrudApiInterceptor implements HandlerInterceptor {
         if (type == null) {
             return true;
         }
-        if (!CrudApiSupport.isAllowed(bean.getClass(), type)) {
+        if (!CrudApiSupport.isAllowed(handlerMethod.getBeanType(), type)) {
             throw BizException.of(405, "接口未开放");
         }
         return true;

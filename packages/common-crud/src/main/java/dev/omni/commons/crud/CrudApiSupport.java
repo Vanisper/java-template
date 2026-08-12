@@ -1,11 +1,13 @@
 package dev.omni.commons.crud;
 
+import org.springframework.core.annotation.AnnotationUtils;
+
 public final class CrudApiSupport {
 
     private CrudApiSupport() {}
 
     public static boolean isAllowed(Class<?> controller, CrudApi.Type type) {
-        CrudApi annotation = controller.getAnnotation(CrudApi.class);
+        CrudApi annotation = AnnotationUtils.findAnnotation(controller, CrudApi.class);
         if (annotation == null) {
             return true;
         }

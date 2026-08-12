@@ -82,6 +82,9 @@ public abstract class BaseService<E extends BaseEntity> {
 
     public PageResult<E> page(PageQuery<E> query) {
         PageQuery<E> q = query != null ? query : new PageQuery<>();
+        if (q.getPageSize() < 1) {
+            throw BizException.of(400, "pageSize 必须大于 0");
+        }
         E filter = q.getFilter();
         Specification<E> spec = enhanceSpecification(QueryHelper.toSpecification(filter), filter);
         Sort sort = QueryHelper.resolveSort(entityClass(), q.getSortField(), q.getSortDirection());

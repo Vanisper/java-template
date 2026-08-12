@@ -41,6 +41,8 @@ public class UserService extends BaseService<SysUser> implements UserDetailsServ
 
     private static final BCryptPasswordEncoder ENCODER = new BCryptPasswordEncoder();
 
+    private static final ThreadLocal<String> STORED_PASSWORD_HASH = new ThreadLocal<>();
+
     /**
      * 根据用户名加载 UserDetails，供 Spring Security 认证使用
      */
@@ -102,9 +104,27 @@ public class UserService extends BaseService<SysUser> implements UserDetailsServ
     }
 
     @Override
+    @Transactional
+    public void update(SysUser entity) {
+        try {
+            if (entity.getId() != null && entity.getPassword() != null && !StringUtils.hasText(entity.getPassword())) {
+                STORED_PASSWORD_HASH.set(get(entity.getId()).getPassword());
+            }
+            super.update(entity);
+        } finally {
+            STORED_PASSWORD_HASH.remove();
+        }
+    }
+
+    @Override
     protected void beforeUpdate(SysUser entity, SysUser exist) {
         if (StringUtils.hasText(entity.getPassword())) {
             exist.setPassword(ENCODER.encode(entity.getPassword()));
+        } else {
+            String stored = STORED_PASSWORD_HASH.get();
+            if (stored != null) {
+                exist.setPassword(stored);
+            }
         }
     }
 

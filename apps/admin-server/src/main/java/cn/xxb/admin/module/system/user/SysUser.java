@@ -32,6 +32,7 @@ public class SysUser extends BaseEntity {
     private String username;
 
     /** 密码，BCrypt 加密存储 */
+    @NotBlank(groups = Create.class)
     @Column(nullable = false, length = 128)
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
