@@ -1,14 +1,13 @@
 package cn.xxb.admin.module.system.user;
 
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import dev.omni.commons.crud.BaseRepository;
 
 import java.util.Optional;
 
 /**
  * <h1>用户仓库</h1>
  */
-public interface SysUserRepository extends JpaRepository<SysUser, Long>, JpaSpecificationExecutor<SysUser> {
+public interface SysUserRepository extends BaseRepository<SysUser> {
 
     /**
      * 根据用户名查找用户

@@ -1,6 +1,7 @@
 package cn.xxb.admin.module.system.dict;
 
 import dev.omni.commons.crud.BaseEntity;
+import dev.omni.commons.crud.Search;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -29,10 +30,12 @@ public class SysDict extends BaseEntity {
     private Long scopeId;
 
     /** 字典类型，同一类型下为一组字典 */
+    @Search
     @Column(name = "dict_type", nullable = false, length = 64)
     private String dictType;
 
     /** 字典键 */
+    @Search
     @Column(name = "dict_key", nullable = false, length = 64)
     private String dictKey;
 

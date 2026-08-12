@@ -1,14 +1,13 @@
 package cn.xxb.admin.module.system.menu;
 
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import dev.omni.commons.crud.BaseRepository;
 
 import java.util.List;
 
 /**
  * <h1>菜单仓库</h1>
  */
-public interface SysMenuRepository extends JpaRepository<SysMenu, Long>, JpaSpecificationExecutor<SysMenu> {
+public interface SysMenuRepository extends BaseRepository<SysMenu> {
 
     /**
      * 根据父节点 ID 查找子菜单

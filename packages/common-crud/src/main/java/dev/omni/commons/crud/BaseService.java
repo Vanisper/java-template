@@ -3,16 +3,17 @@ package dev.omni.commons.crud;
 import dev.omni.commons.core.exception.BizException;
 import dev.omni.commons.core.model.PageQuery;
 import dev.omni.commons.core.model.PageResult;
+import dev.omni.commons.core.model.QueryRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.lang.reflect.ParameterizedType;
+import java.lang.reflect.Type;
 import java.util.List;
 import java.util.Optional;
 
@@ -26,15 +27,13 @@ import java.util.Optional;
 public abstract class BaseService<E extends BaseEntity> {
 
     @Autowired
-    protected JpaRepository<E, Long> repository;
-
-    @Autowired(required = false)
-    protected JpaSpecificationExecutor<E> specExecutor;
+    protected BaseRepository<E> repository;
 
     // ===== 框架方法（final，不可重写）=====
 
     @Transactional
     public Long create(E entity) {
+        EntityWriteSupport.excludeReadOnly(entity);
         beforeCreate(entity);
         E saved = repository.save(entity);
         afterCreate(saved);
@@ -47,10 +46,11 @@ public abstract class BaseService<E extends BaseEntity> {
             throw BizException.of(400, "修改操作必须传入ID");
         }
         E exist = get(entity.getId());
+        EntityWriteSupport.excludeReadOnly(entity);
+        EntityWriteSupport.copyNonNull(entity, exist);
         beforeUpdate(entity, exist);
-        entity.setCreateTime(exist.getCreateTime()); // 保护创建时间
-        repository.save(entity);
-        afterUpdate(entity);
+        repository.save(exist);
+        afterUpdate(exist);
     }
 
     @Transactional
@@ -71,44 +71,45 @@ public abstract class BaseService<E extends BaseEntity> {
         return entity;
     }
 
-    public List<E> list() {
-        List<E> list = repository.findAll();
-        return afterList(list);
+    public List<E> list(QueryRequest<E> query) {
+        E filter = query == null ? null : query.getFilter();
+        Specification<E> spec = enhanceSpecification(QueryHelper.toSpecification(filter), filter);
+        Sort sort = QueryHelper.resolveSort(entityClass(),
+                query == null ? "id" : query.getSortField(),
+                query == null ? "DESC" : query.getSortDirection());
+        return afterList(repository.findAll(spec, sort));
     }
 
-    public List<E> list(Specification<E> spec) {
-        if (specExecutor == null) {
-            throw BizException.of(500, "JpaSpecificationExecutor 不可用，请检查 Repository 是否继承 JpaSpecificationExecutor");
+    public PageResult<E> page(PageQuery<E> query) {
+        PageQuery<E> q = query != null ? query : new PageQuery<>();
+        if (q.getPageSize() < 1) {
+            throw BizException.of(400, "pageSize 必须大于 0");
         }
-        List<E> list = specExecutor.findAll(spec);
-        return afterList(list);
+        E filter = q.getFilter();
+        Specification<E> spec = enhanceSpecification(QueryHelper.toSpecification(filter), filter);
+        Sort sort = QueryHelper.resolveSort(entityClass(), q.getSortField(), q.getSortDirection());
+        PageRequest pageRequest = PageRequest.of(Math.max(q.getPageNum(), 1) - 1, q.getPageSize(), sort);
+        Page<E> page = repository.findAll(spec, pageRequest);
+        return PageResult.of(page.getTotalElements(), afterList(page.getContent()), q.getPageNum(), q.getPageSize());
     }
 
-    public PageResult<E> page(PageQuery query) {
-        return page(query, null);
+    protected Specification<E> enhanceSpecification(Specification<E> spec, E filter) {
+        return spec;
     }
 
-    public PageResult<E> page(PageQuery query, Specification<E> spec) {
-        PageRequest pageRequest = PageRequest.of(
-                query.getPageNum() - 1,
-                query.getPageSize(),
-                Sort.by(Sort.Direction.DESC, "id")
-        );
-        Page<E> page;
-        if (spec != null) {
-            if (specExecutor == null) {
-                throw BizException.of(500, "JpaSpecificationExecutor 不可用，请检查 Repository 是否继承 JpaSpecificationExecutor");
+    @SuppressWarnings("unchecked")
+    protected Class<E> entityClass() {
+        Type t = getClass().getGenericSuperclass();
+        while (t instanceof Class<?> c) {
+            t = c.getGenericSuperclass();
+        }
+        if (t instanceof ParameterizedType p) {
+            Type arg = p.getActualTypeArguments()[0];
+            if (arg instanceof Class<?> c) {
+                return (Class<E>) c;
             }
-            page = specExecutor.findAll(spec, pageRequest);
-        } else {
-            page = repository.findAll(pageRequest);
         }
-        return PageResult.of(
-                page.getTotalElements(),
-                page.getContent(),
-                query.getPageNum(),
-                query.getPageSize()
-        );
+        throw BizException.of(500, "无法解析实体类型");
     }
 
     // ===== 钩子方法（protected，业务可重写）=====

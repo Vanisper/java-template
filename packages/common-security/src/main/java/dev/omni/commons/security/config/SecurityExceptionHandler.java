@@ -1,5 +1,7 @@
 package dev.omni.commons.security.config;
 
+import dev.omni.commons.security.exception.ForbiddenException;
+import dev.omni.commons.security.exception.UnauthorizedException;
 import dev.omni.commons.web.model.R;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -38,6 +40,20 @@ public class SecurityExceptionHandler {
     @ExceptionHandler(AccessDeniedException.class)
     @ResponseStatus(HttpStatus.FORBIDDEN)
     public R<Void> handleAccessDeniedException(AccessDeniedException e) {
+        log.warn("权限不足: {}", e.getMessage());
+        return R.fail(403, "权限不足");
+    }
+
+    @ExceptionHandler(UnauthorizedException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public R<Void> handleUnauthorized(UnauthorizedException e) {
+        log.warn("认证失败: {}", e.getMessage());
+        return R.fail(401, "未登录或令牌已过期");
+    }
+
+    @ExceptionHandler(ForbiddenException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    public R<Void> handleForbidden(ForbiddenException e) {
         log.warn("权限不足: {}", e.getMessage());
         return R.fail(403, "权限不足");
     }

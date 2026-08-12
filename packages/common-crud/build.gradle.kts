@@ -13,4 +13,9 @@ dependencies {
     api(project(":packages:common-web"))
     api("org.springframework.boot:spring-boot-starter-data-jpa")
     api("org.springframework.boot:spring-boot-starter-validation")
+
+    compileOnly("org.springframework.boot:spring-boot-autoconfigure")
+
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
