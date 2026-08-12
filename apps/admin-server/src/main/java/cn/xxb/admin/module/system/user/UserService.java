@@ -103,11 +103,8 @@ public class UserService extends BaseService<SysUser> implements UserDetailsServ
 
     @Override
     protected void beforeUpdate(SysUser entity, SysUser exist) {
-        // 如果传了新密码则加密，否则保留原密码
         if (StringUtils.hasText(entity.getPassword())) {
-            entity.setPassword(ENCODER.encode(entity.getPassword()));
-        } else {
-            entity.setPassword(exist.getPassword());
+            exist.setPassword(ENCODER.encode(entity.getPassword()));
         }
     }
 

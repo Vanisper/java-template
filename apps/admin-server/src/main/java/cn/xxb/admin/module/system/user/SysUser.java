@@ -2,7 +2,9 @@ package cn.xxb.admin.module.system.user;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import dev.omni.commons.crud.BaseEntity;
+import dev.omni.commons.crud.Search;
 import jakarta.persistence.Column;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import jakarta.persistence.Transient;
@@ -24,6 +26,8 @@ import java.util.List;
 public class SysUser extends BaseEntity {
 
     /** 用户名，全局唯一 */
+    @Search
+    @NotBlank(groups = Create.class)
     @Column(unique = true, nullable = false, length = 64)
     private String username;
 
@@ -33,6 +37,7 @@ public class SysUser extends BaseEntity {
     private String password;
 
     /** 昵称 */
+    @Search
     @Column(length = 64)
     private String nickname;
 

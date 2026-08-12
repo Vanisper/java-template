@@ -2,6 +2,7 @@ package dev.omni.biz.scope.entity;
 
 import dev.omni.commons.core.tree.ITree;
 import dev.omni.commons.crud.BaseEntity;
+import dev.omni.commons.crud.Search;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -30,10 +31,12 @@ public class Scope extends BaseEntity implements ITree<Scope> {
     private Long typeId;
 
     /** 范围编码 */
+    @Search
     @Column(nullable = false)
     private String code;
 
     /** 范围名称 */
+    @Search
     @Column(nullable = false)
     private String name;
 

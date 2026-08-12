@@ -1,7 +1,9 @@
 package cn.xxb.admin.module.system.menu;
 
 import dev.omni.commons.crud.BaseEntity;
+import dev.omni.commons.crud.Search;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -26,6 +28,8 @@ public class SysMenu extends BaseEntity {
     private Long scopeId;
 
     /** 菜单名称 */
+    @Search
+    @NotBlank(groups = Create.class)
     @Column(nullable = false, length = 64)
     private String name;
 
