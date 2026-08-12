@@ -2,7 +2,8 @@ package dev.omni.commons.security.core;
 
 /**
  * Token 黑名单接口，业务模块可选实现（如通过 Redis 存储已登出的 token）
- * 未实现时，黑名单检查自动跳过
+ *
+ * <p>未实现时，黑名单检查自动跳过
  */
 public interface TokenBlacklist {
 
