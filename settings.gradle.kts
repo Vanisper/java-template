@@ -14,6 +14,7 @@ include(
     ":packages:common-security",
     ":packages:common-log",
     ":packages:common-cache",
+    ":packages:common-file",
 )
 
 // apps/ 业务服务
