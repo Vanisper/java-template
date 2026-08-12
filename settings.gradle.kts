@@ -11,6 +11,7 @@ include(
     ":packages:common-core",
     ":packages:common-web",
     ":packages:common-crud",
+    ":packages:common-security",
 )
 
 // apps/ 业务服务

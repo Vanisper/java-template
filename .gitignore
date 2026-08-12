@@ -23,3 +23,5 @@ Thumbs.db
 
 # Spring Boot
 application-local.yml
+.zcode/
+bin/

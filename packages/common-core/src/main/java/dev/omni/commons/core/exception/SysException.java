@@ -1,7 +1,8 @@
 package dev.omni.commons.core.exception;
 
 /**
- * 系统异常，用于表示非预期的系统级错误（如数据库连接失败等）
+ * <h1>系统异常</h1>
+ * 用于表示非预期的系统级错误（如数据库连接失败等）
  */
 public class SysException extends BaseException {
 

@@ -1,7 +1,8 @@
 package dev.omni.commons.core.exception;
 
 /**
- * 业务异常，用于表示可预期的业务逻辑错误
+ * <h1>业务异常</h1>
+ * 用于表示可预期的业务逻辑错误
  */
 public class BizException extends BaseException {
 
