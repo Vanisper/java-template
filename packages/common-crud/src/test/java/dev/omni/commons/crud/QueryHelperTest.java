@@ -25,6 +25,7 @@ class QueryHelperTest {
         Rel parent;
         List<String> tags;
         Long id;
+        Boolean enabled;
     }
 
     @Test
@@ -39,9 +40,13 @@ class QueryHelperTest {
         f.parent.id = 9L;
         f.parent.name = "x";
         f.tags = List.of("a");
+        f.id = 1L;
+        f.enabled = true;
 
         List<QueryHelper.Criterion> cs = QueryHelper.describe(f);
         assertTrue(cs.stream().anyMatch(c -> c.path().equals("code") && c.mode() == QueryHelper.Mode.EQUAL && c.value().equals("A")));
+        assertTrue(cs.stream().anyMatch(c -> c.path().equals("id") && c.mode() == QueryHelper.Mode.EQUAL && c.value().equals(1L)));
+        assertTrue(cs.stream().anyMatch(c -> c.path().equals("enabled") && c.mode() == QueryHelper.Mode.EQUAL && c.value().equals(true)));
         assertTrue(cs.stream().anyMatch(c -> c.path().equals("name") && c.mode() == QueryHelper.Mode.LIKE_PREFIX));
         assertTrue(cs.stream().anyMatch(c -> c.path().equals("remark") && c.mode() == QueryHelper.Mode.LIKE_CONTAINS));
         assertTrue(cs.stream().noneMatch(c -> c.path().equals("blank") || c.path().equals("token") || c.path().equals("tags")));
