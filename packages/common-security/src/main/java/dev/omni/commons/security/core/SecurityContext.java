@@ -67,6 +67,36 @@ public final class SecurityContext {
     }
 
     /**
+     * 判断当前用户是否拥有任一指定角色
+     */
+    public static boolean hasAnyRole(String... roles) {
+        if (roles == null) {
+            return false;
+        }
+        for (String r : roles) {
+            if (hasRole(r)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * 判断当前用户是否拥有任一指定权限
+     */
+    public static boolean hasAnyPermission(String... permissions) {
+        if (permissions == null) {
+            return false;
+        }
+        for (String p : permissions) {
+            if (hasPermission(p)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * 判断当前用户是否已认证
      */
     public static boolean isAuthenticated() {

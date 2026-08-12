@@ -1,5 +1,6 @@
 package dev.omni.commons.security.config;
 
+import dev.omni.commons.security.aop.AuthorizationAspect;
 import dev.omni.commons.security.jwt.JwtAuthenticationFilter;
 import dev.omni.commons.security.jwt.JwtProperties;
 import dev.omni.commons.security.jwt.JwtService;
@@ -26,5 +27,11 @@ public class SecurityAutoConfiguration {
     @ConditionalOnMissingBean
     public JwtAuthenticationFilter jwtAuthenticationFilter(JwtService jwtService, JwtProperties jwtProperties) {
         return new JwtAuthenticationFilter(jwtService, jwtProperties);
+    }
+
+    @Bean
+    @ConditionalOnMissingBean
+    public AuthorizationAspect authorizationAspect() {
+        return new AuthorizationAspect();
     }
 }
