@@ -1,6 +1,5 @@
 package cn.xxb.admin.module.system.user;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import dev.omni.commons.crud.BaseEntity;
 import jakarta.persistence.Column;
@@ -30,7 +29,7 @@ public class SysUser extends BaseEntity {
 
     /** 密码，BCrypt 加密存储 */
     @Column(nullable = false, length = 128)
-    @JsonIgnore
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
 
     /** 昵称 */
