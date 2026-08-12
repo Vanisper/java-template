@@ -16,6 +16,7 @@ include(
     ":packages:common-cache",
     ":packages:common-file",
     ":packages:common-lock",
+    ":packages:common-mq",
 )
 
 // apps/ 业务服务
