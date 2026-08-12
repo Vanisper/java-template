@@ -10,7 +10,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 /**
- * 通用 Controller 基类，模板方法模式
+ * <h1>通用 Controller 基类</h1>
+ * 模板方法模式
  *
  * @param <E> 实体类型
  * @param <S> Service 类型
