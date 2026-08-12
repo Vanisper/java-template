@@ -18,6 +18,7 @@ include(
     ":packages:common-lock",
     ":packages:common-mq",
     ":packages:common-tenant",
+    ":packages:common-scope",
 )
 
 // apps/ 业务服务
