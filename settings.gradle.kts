@@ -17,6 +17,7 @@ include(
     ":packages:common-file",
     ":packages:common-lock",
     ":packages:common-mq",
+    ":packages:common-tenant",
 )
 
 // apps/ 业务服务
