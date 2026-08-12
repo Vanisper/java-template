@@ -24,4 +24,5 @@ include(
 // apps/ 业务服务
 include(
     ":apps:_template",
+    ":apps:admin-server",
 )
