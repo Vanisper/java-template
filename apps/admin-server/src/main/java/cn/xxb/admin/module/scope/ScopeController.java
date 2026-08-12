@@ -3,9 +3,9 @@ package cn.xxb.admin.module.scope;
 import dev.omni.commons.crud.BaseController;
 import dev.omni.commons.crud.BaseService;
 import dev.omni.commons.crud.CrudApi;
-import dev.omni.commons.scope.entity.Scope;
-import dev.omni.commons.scope.repository.ScopeRepository;
-import dev.omni.commons.scope.util.ScopeTreeBuilder;
+import dev.omni.biz.scope.entity.Scope;
+import dev.omni.biz.scope.repository.ScopeRepository;
+import dev.omni.commons.core.tree.TreeUtil;
 import dev.omni.commons.web.model.R;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,7 +16,7 @@ import java.util.List;
 
 /**
  * <h1>范围控制器</h1>
- * 复用 common-scope 提供的 Scope 实体和仓库
+ * 复用 biz-scope 提供的 Scope 实体和仓库
  */
 @Slf4j
 @RestController
@@ -41,7 +41,7 @@ public class ScopeController extends BaseController<Scope, ScopeController.Scope
     @GetMapping("/tree/{typeId}")
     public R<List<Scope>> tree(@PathVariable Long typeId) {
         List<Scope> list = scopeRepository.findByTypeId(typeId);
-        return R.ok(ScopeTreeBuilder.buildTree(list));
+        return R.ok(TreeUtil.buildTree(list));
     }
 
     /**

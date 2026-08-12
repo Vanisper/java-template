@@ -12,7 +12,7 @@ dependencies {
     implementation(project(":packages:common-lock"))
     implementation(project(":packages:common-mq"))
     implementation(project(":packages:common-tenant"))
-    implementation(project(":packages:common-scope"))
+    implementation(project(":packages:biz-scope"))
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
     implementation("org.springframework.boot:spring-boot-persistence")
     implementation("org.springframework.boot:spring-boot-starter-validation")

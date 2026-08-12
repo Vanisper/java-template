@@ -3,8 +3,8 @@ package cn.xxb.admin.module.scope;
 import dev.omni.commons.crud.BaseController;
 import dev.omni.commons.crud.BaseService;
 import dev.omni.commons.crud.CrudApi;
-import dev.omni.commons.scope.entity.ScopeType;
-import dev.omni.commons.scope.repository.ScopeTypeRepository;
+import dev.omni.biz.scope.entity.ScopeType;
+import dev.omni.biz.scope.repository.ScopeTypeRepository;
 import dev.omni.commons.web.model.R;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 
 /**
  * <h1>范围类型控制器</h1>
- * 复用 common-scope 提供的 ScopeType 实体和仓库
+ * 复用 biz-scope 提供的 ScopeType 实体和仓库
  */
 @Slf4j
 @RestController

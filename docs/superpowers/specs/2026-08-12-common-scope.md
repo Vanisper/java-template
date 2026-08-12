@@ -1,5 +1,7 @@
 # common-scope 模块规格
 
+> 已被 `packages/biz-scope` 取代，见 `2026-08-13-architecture-reset.md`。
+
 ## 目标
 创建 `packages/common-scope`，提供 ScopeType（动态类型）和 Scope（树形范围）实体及仓库，搭配 ScopeTreeBuilder 树构建工具。业务模块引用 scopeId 实现多维分组。
 

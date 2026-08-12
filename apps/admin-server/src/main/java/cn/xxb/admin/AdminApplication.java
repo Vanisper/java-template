@@ -10,8 +10,8 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
  * 集成全部 common-* 基础库的后台管理应用
  */
 @SpringBootApplication
-@EntityScan(basePackages = {"cn.xxb.admin", "dev.omni.commons.scope"})
-@EnableJpaRepositories(basePackages = {"cn.xxb.admin", "dev.omni.commons.scope"})
+@EntityScan(basePackages = {"cn.xxb.admin", "dev.omni.biz.scope"})
+@EnableJpaRepositories(basePackages = {"cn.xxb.admin", "dev.omni.biz.scope"})
 public class AdminApplication {
 
     public static void main(String[] args) {
