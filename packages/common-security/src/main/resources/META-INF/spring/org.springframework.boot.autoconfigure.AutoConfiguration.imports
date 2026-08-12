@@ -1,0 +1,2 @@
+dev.omni.commons.security.config.SecurityAutoConfiguration
+dev.omni.commons.security.config.SecurityExceptionHandler
