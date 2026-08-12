@@ -2,9 +2,10 @@ package dev.omni.commons.crud;
 
 import dev.omni.commons.core.model.PageQuery;
 import dev.omni.commons.core.model.PageResult;
+import dev.omni.commons.core.model.QueryRequest;
 import dev.omni.commons.web.model.R;
-import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,13 +23,12 @@ public abstract class BaseController<E extends BaseEntity, S extends BaseService
     protected S service;
 
     @PostMapping
-    public R<Long> create(@Valid @RequestBody E entity) {
-        Long id = service.create(entity);
-        return R.ok(id, "创建成功");
+    public R<Long> create(@Validated(BaseEntity.Create.class) @RequestBody E entity) {
+        return R.ok(service.create(entity), "创建成功");
     }
 
     @PutMapping("/{id}")
-    public R<Void> update(@PathVariable Long id, @Valid @RequestBody E entity) {
+    public R<Void> update(@PathVariable Long id, @Validated(BaseEntity.Update.class) @RequestBody E entity) {
         entity.setId(id);
         service.update(entity);
         return R.ok(null, "修改成功");
@@ -45,13 +45,13 @@ public abstract class BaseController<E extends BaseEntity, S extends BaseService
         return R.ok(service.get(id));
     }
 
-    @GetMapping
-    public R<List<E>> list() {
-        return R.ok(service.list());
+    @PostMapping("/list")
+    public R<List<E>> list(@RequestBody(required = false) QueryRequest<E> query) {
+        return R.ok(service.list(query != null ? query : new QueryRequest<>()));
     }
 
-    @GetMapping("/page")
-    public R<PageResult<E>> page(@Valid PageQuery<E> query) {
-        return R.ok(service.page(query));
+    @PostMapping("/page")
+    public R<PageResult<E>> page(@RequestBody(required = false) PageQuery<E> query) {
+        return R.ok(service.page(query != null ? query : new PageQuery<>()));
     }
 }

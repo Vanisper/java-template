@@ -3,16 +3,17 @@ package dev.omni.commons.crud;
 import dev.omni.commons.core.exception.BizException;
 import dev.omni.commons.core.model.PageQuery;
 import dev.omni.commons.core.model.PageResult;
+import dev.omni.commons.core.model.QueryRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.lang.reflect.ParameterizedType;
+import java.lang.reflect.Type;
 import java.util.List;
 import java.util.Optional;
 
@@ -26,10 +27,7 @@ import java.util.Optional;
 public abstract class BaseService<E extends BaseEntity> {
 
     @Autowired
-    protected JpaRepository<E, Long> repository;
-
-    @Autowired(required = false)
-    protected JpaSpecificationExecutor<E> specExecutor;
+    protected BaseRepository<E> repository;
 
     // ===== 框架方法（final，不可重写）=====
 
@@ -73,44 +71,42 @@ public abstract class BaseService<E extends BaseEntity> {
         return entity;
     }
 
-    public List<E> list() {
-        List<E> list = repository.findAll();
-        return afterList(list);
-    }
-
-    public List<E> list(Specification<E> spec) {
-        if (specExecutor == null) {
-            throw BizException.of(500, "JpaSpecificationExecutor 不可用，请检查 Repository 是否继承 JpaSpecificationExecutor");
-        }
-        List<E> list = specExecutor.findAll(spec);
-        return afterList(list);
+    public List<E> list(QueryRequest<E> query) {
+        E filter = query == null ? null : query.getFilter();
+        Specification<E> spec = enhanceSpecification(QueryHelper.toSpecification(filter), filter);
+        Sort sort = QueryHelper.resolveSort(entityClass(),
+                query == null ? "id" : query.getSortField(),
+                query == null ? "DESC" : query.getSortDirection());
+        return afterList(repository.findAll(spec, sort));
     }
 
     public PageResult<E> page(PageQuery<E> query) {
-        return page(query, null);
+        PageQuery<E> q = query != null ? query : new PageQuery<>();
+        E filter = q.getFilter();
+        Specification<E> spec = enhanceSpecification(QueryHelper.toSpecification(filter), filter);
+        Sort sort = QueryHelper.resolveSort(entityClass(), q.getSortField(), q.getSortDirection());
+        PageRequest pageRequest = PageRequest.of(Math.max(q.getPageNum(), 1) - 1, q.getPageSize(), sort);
+        Page<E> page = repository.findAll(spec, pageRequest);
+        return PageResult.of(page.getTotalElements(), afterList(page.getContent()), q.getPageNum(), q.getPageSize());
     }
 
-    public PageResult<E> page(PageQuery<E> query, Specification<E> spec) {
-        PageRequest pageRequest = PageRequest.of(
-                query.getPageNum() - 1,
-                query.getPageSize(),
-                Sort.by(Sort.Direction.DESC, "id")
-        );
-        Page<E> page;
-        if (spec != null) {
-            if (specExecutor == null) {
-                throw BizException.of(500, "JpaSpecificationExecutor 不可用，请检查 Repository 是否继承 JpaSpecificationExecutor");
-            }
-            page = specExecutor.findAll(spec, pageRequest);
-        } else {
-            page = repository.findAll(pageRequest);
+    protected Specification<E> enhanceSpecification(Specification<E> spec, E filter) {
+        return spec;
+    }
+
+    @SuppressWarnings("unchecked")
+    protected Class<E> entityClass() {
+        Type t = getClass().getGenericSuperclass();
+        while (t instanceof Class<?> c) {
+            t = c.getGenericSuperclass();
         }
-        return PageResult.of(
-                page.getTotalElements(),
-                page.getContent(),
-                query.getPageNum(),
-                query.getPageSize()
-        );
+        if (t instanceof ParameterizedType p) {
+            Type arg = p.getActualTypeArguments()[0];
+            if (arg instanceof Class<?> c) {
+                return (Class<E>) c;
+            }
+        }
+        throw BizException.of(500, "无法解析实体类型");
     }
 
     // ===== 钩子方法（protected，业务可重写）=====

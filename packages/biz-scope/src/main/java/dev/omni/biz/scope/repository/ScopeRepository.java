@@ -1,7 +1,7 @@
 package dev.omni.biz.scope.repository;
 
 import dev.omni.biz.scope.entity.Scope;
-import org.springframework.data.jpa.repository.JpaRepository;
+import dev.omni.commons.crud.BaseRepository;
 
 import java.util.List;
 
@@ -9,7 +9,7 @@ import java.util.List;
  * <h1>范围仓库</h1>
  * 提供 Scope 实体的基础 CRUD 操作及按类型和父节点查询
  */
-public interface ScopeRepository extends JpaRepository<Scope, Long> {
+public interface ScopeRepository extends BaseRepository<Scope> {
 
     /**
      * 根据类型 ID 查找所有范围

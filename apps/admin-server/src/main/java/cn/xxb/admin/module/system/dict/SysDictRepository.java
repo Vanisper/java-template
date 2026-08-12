@@ -1,7 +1,6 @@
 package cn.xxb.admin.module.system.dict;
 
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import dev.omni.commons.crud.BaseRepository;
 
 import java.util.List;
 import java.util.Optional;
@@ -9,7 +8,7 @@ import java.util.Optional;
 /**
  * <h1>字典仓库</h1>
  */
-public interface SysDictRepository extends JpaRepository<SysDict, Long>, JpaSpecificationExecutor<SysDict> {
+public interface SysDictRepository extends BaseRepository<SysDict> {
 
     /**
      * 根据字典类型查找字典项

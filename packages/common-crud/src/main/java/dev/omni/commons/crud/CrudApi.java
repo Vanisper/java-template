@@ -10,6 +10,8 @@ import java.lang.annotation.*;
 @Documented
 public @interface CrudApi {
 
+    Type[] include() default {};
+
     Type[] exclude() default {};
 
     enum Type {
