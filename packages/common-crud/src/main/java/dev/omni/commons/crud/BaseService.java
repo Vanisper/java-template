@@ -34,7 +34,7 @@ public abstract class BaseService<E extends BaseEntity> {
     // ===== 框架方法（final，不可重写）=====
 
     @Transactional
-    public final Long create(E entity) {
+    public Long create(E entity) {
         beforeCreate(entity);
         E saved = repository.save(entity);
         afterCreate(saved);
@@ -42,7 +42,7 @@ public abstract class BaseService<E extends BaseEntity> {
     }
 
     @Transactional
-    public final void update(E entity) {
+    public void update(E entity) {
         if (entity.getId() == null) {
             throw BizException.of(400, "修改操作必须传入ID");
         }
@@ -54,14 +54,14 @@ public abstract class BaseService<E extends BaseEntity> {
     }
 
     @Transactional
-    public final void delete(Long id) {
+    public void delete(Long id) {
         E entity = get(id);
         beforeDelete(entity);
         repository.deleteById(id);
         afterDelete(id);
     }
 
-    public final E get(Long id) {
+    public E get(Long id) {
         Optional<E> optional = repository.findById(id);
         if (optional.isEmpty()) {
             throw BizException.of(404, "数据不存在: id=" + id);
@@ -71,12 +71,12 @@ public abstract class BaseService<E extends BaseEntity> {
         return entity;
     }
 
-    public final List<E> list() {
+    public List<E> list() {
         List<E> list = repository.findAll();
         return afterList(list);
     }
 
-    public final List<E> list(Specification<E> spec) {
+    public List<E> list(Specification<E> spec) {
         if (specExecutor == null) {
             throw BizException.of(500, "JpaSpecificationExecutor 不可用，请检查 Repository 是否继承 JpaSpecificationExecutor");
         }
@@ -84,11 +84,11 @@ public abstract class BaseService<E extends BaseEntity> {
         return afterList(list);
     }
 
-    public final PageResult<E> page(PageQuery query) {
+    public PageResult<E> page(PageQuery query) {
         return page(query, null);
     }
 
-    public final PageResult<E> page(PageQuery query, Specification<E> spec) {
+    public PageResult<E> page(PageQuery query, Specification<E> spec) {
         PageRequest pageRequest = PageRequest.of(
                 query.getPageNum() - 1,
                 query.getPageSize(),
