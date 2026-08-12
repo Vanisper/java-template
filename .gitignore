@@ -25,3 +25,4 @@ Thumbs.db
 application-local.yml
 .zcode/
 bin/
+data/
