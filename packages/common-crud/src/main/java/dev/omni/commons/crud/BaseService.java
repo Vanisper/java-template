@@ -84,11 +84,11 @@ public abstract class BaseService<E extends BaseEntity> {
         return afterList(list);
     }
 
-    public PageResult<E> page(PageQuery query) {
+    public PageResult<E> page(PageQuery<E> query) {
         return page(query, null);
     }
 
-    public PageResult<E> page(PageQuery query, Specification<E> spec) {
+    public PageResult<E> page(PageQuery<E> query, Specification<E> spec) {
         PageRequest pageRequest = PageRequest.of(
                 query.getPageNum() - 1,
                 query.getPageSize(),

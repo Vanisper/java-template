@@ -51,7 +51,7 @@ public abstract class BaseController<E extends BaseEntity, S extends BaseService
     }
 
     @GetMapping("/page")
-    public R<PageResult<E>> page(@Valid PageQuery query) {
+    public R<PageResult<E>> page(@Valid PageQuery<E> query) {
         return R.ok(service.page(query));
     }
 }
