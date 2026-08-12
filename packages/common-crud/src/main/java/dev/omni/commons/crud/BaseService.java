@@ -35,6 +35,7 @@ public abstract class BaseService<E extends BaseEntity> {
 
     @Transactional
     public Long create(E entity) {
+        EntityWriteSupport.excludeReadOnly(entity);
         beforeCreate(entity);
         E saved = repository.save(entity);
         afterCreate(saved);
@@ -47,10 +48,11 @@ public abstract class BaseService<E extends BaseEntity> {
             throw BizException.of(400, "修改操作必须传入ID");
         }
         E exist = get(entity.getId());
+        EntityWriteSupport.excludeReadOnly(entity);
+        EntityWriteSupport.copyNonNull(entity, exist);
         beforeUpdate(entity, exist);
-        entity.setCreateTime(exist.getCreateTime()); // 保护创建时间
-        repository.save(entity);
-        afterUpdate(entity);
+        repository.save(exist);
+        afterUpdate(exist);
     }
 
     @Transactional

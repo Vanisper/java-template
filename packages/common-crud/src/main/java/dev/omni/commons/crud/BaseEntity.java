@@ -18,9 +18,11 @@ public abstract class BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @ReadOnly
     @Column(updatable = false)
     private LocalDateTime createTime;
 
+    @ReadOnly
     private LocalDateTime updateTime;
 
     @PrePersist
